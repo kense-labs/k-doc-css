@@ -1,0 +1,13 @@
+import std;
+import doc_css from "..";
+fn main() {
+    let src = "<feed><entry id='a'><link class='red hot' href='a&amp;b'/></entry><link class='hot'/></feed>";
+    var out: doc_css::Match[>..] = []; var off = 0;
+    assert(doc_css::match_nodes(src, "#a > link.red[href='a&b'], feed .hot, [href]", 3, out, off) == 0 && out.len == 2 && out[0].id == 2 && out[1].id == 3 && src[out[1].start..out[1].stop] == "<link class='hot'/>");
+    assert(doc_css::css_diagnostic(doc_css::match_nodes("<x a='1' a='2'/>", "*", 2, out, off)) == "duplicate attribute" && off == 9);
+    assert(doc_css::match_nodes("<x></y>", "*", 2, out, off) == 2 && off == 3);
+    assert(doc_css::match_nodes("", "*", 2, out, off) == 1);
+    for q in ["", "a,", "a >", "a..x", "[q=x]", "a + b", "a:hover"] { assert(doc_css::match_nodes(src, q, 3, out, off) == 6 && out.len == 2); }
+    var other: doc_css::Match[>..] = []; assert(doc_css::match_nodes(src, "feed > .hot", 3, other, off) == 0 && other.len == 1 && other[0].start == out[1].start);
+    print("E2E OK");
+}

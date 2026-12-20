@@ -9,5 +9,9 @@ fn main() {
     assert(doc_css::match_nodes("", "*", 2, out, off) == 1);
     for q in ["", "a,", "a >", "a..x", "[q=x]", "a + b", "a:hover"] { assert(doc_css::match_nodes(src, q, 3, out, off) == 6 && out.len == 2); }
     var other: doc_css::Match[>..] = []; assert(doc_css::match_nodes(src, "feed > .hot", 3, other, off) == 0 && other.len == 1 && other[0].start == out[1].start);
+    var m2:    doc_css::Match[>..] = [];
+    assert(doc_css::match_nodes("<?xml version='1.0'?><!--c--><r>&#x41;&#65;<![CDATA[é中😀]]></r>", "r", 3, m2, off) == 0 && m2.len == 1);
+    assert(doc_css::match_nodes("<r>&bad;</r>", "r", 3, m2, off) == 4);
+    assert(doc_css::match_nodes("<r>\xff</r>", "r", 3, m2, off) != 0);
     print("E2E OK");
 }

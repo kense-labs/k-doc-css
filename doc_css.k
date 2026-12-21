@@ -66,3 +66,33 @@ fn match_nodes(s: const u8[:], q: const u8[:], limit: i64, out: Match[>..]&, off
     for n, i in nodes { if selected[i] { out.push(Match { id: i, start: n.start, stop: n.stop }); } }
     return 0;
 }
+
+fn valid_selector(q: const u8[:]) -> bool {
+    var tests: Test[>..] = [];
+    var offset: i64 = 0;
+    markup::skip(q, offset);
+    loop {
+        if !compound(q, offset, tests) { return false; }
+        let end = offset;
+        markup::skip(q, offset);
+        if offset == q.len { return true; }
+        if q[offset] == 44 { offset += 1; markup::skip(q, offset); continue; }
+        if q[offset] == 62 { offset += 1; markup::skip(q, offset); continue; }
+        if end == offset { return false; }
+    }
+}
+
+fn count_matches(s: const u8[:], q: const u8[:], limit: i64) -> i64 {
+    var out: Match[>..] = [];
+    var off: i64 = 0;
+    if match_nodes(s, q, limit, out, off) != 0 { return -1; }
+    return out.len;
+}
+
+fn first_match(s: const u8[:], q: const u8[:], limit: i64, out: Match&) -> bool {
+    var all: Match[>..] = [];
+    var off: i64 = 0;
+    if match_nodes(s, q, limit, all, off) != 0 || all.len == 0 { return false; }
+    out = all[0];
+    return true;
+}

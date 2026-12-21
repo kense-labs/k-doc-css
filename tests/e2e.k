@@ -13,5 +13,9 @@ fn main() {
     assert(doc_css::match_nodes("<?xml version='1.0'?><!--c--><r>&#x41;&#65;<![CDATA[é中😀]]></r>", "r", 3, m2, off) == 0 && m2.len == 1);
     assert(doc_css::match_nodes("<r>&bad;</r>", "r", 3, m2, off) == 4);
     assert(doc_css::match_nodes("<r>\xff</r>", "r", 3, m2, off) != 0);
+    assert(doc_css::valid_selector("feed > .hot, [href='a']") && !doc_css::valid_selector("a + b"));
+    assert(doc_css::count_matches(src, "feed .hot", 3) == 2 && doc_css::count_matches(src, "a + b", 3) == -1);
+    var fm = doc_css::Match { id: -1, start: 0, stop: 0 };
+    assert(doc_css::first_match(src, "feed > .hot", 3, fm) && fm.id == 3);
     print("E2E OK");
 }

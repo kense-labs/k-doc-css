@@ -14,4 +14,7 @@ fn main() {
         let ok = if hit { out.len == 1 && out[0].id == gap + 1 && out[0].start == start && out[0].stop == stop } else { out.len == 0 && (valid || (rc == 5 && off == 3 * limit)) };
         law(k, valid, rc == 0, ok); k += 1;
     } } } }
+    var fm = doc_css::Match { id: -1, start: 0, stop: 0 };
+    let fok = doc_css::first_match("<r><a class='red'/></r>", "r > a.red", 4, fm);
+    law(k, true, fok, fm.id == 1 && doc_css::count_matches("<r><a class='red'/></r>", "r a.red", 4) == 1 && doc_css::valid_selector("r > a.red") && !doc_css::valid_selector("a + b"));
 }

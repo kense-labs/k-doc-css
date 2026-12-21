@@ -3,7 +3,7 @@ import std;
 import .internal.markup;
 struct Match { id: i64, start: i64, stop: i64 }
 struct Test { op: u8, lo: i64, hi: i64, first: i64 = 0, last: i64 = 0 }
-fn css_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "invalid selector"; } return markup::message(rc); }
+inline fn css_diagnostic(rc: i64) -> const u8[:] { if rc == 6 { return "invalid selector"; } return markup::message(rc); }
 fn ident(q: const u8[:], p: i64&) -> bool {
     if p >= q.len || (!markup::initial(q[p]) && q[p] != 45) { return false; }
     while p < q.len && (markup::initial(q[p]) || q[p] == 45 || ascii::is_digit(q[p])) { p += 1; }
